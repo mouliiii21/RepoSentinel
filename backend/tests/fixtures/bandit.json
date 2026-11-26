@@ -1,0 +1,21 @@
+{
+  "errors": [{"filename": "__ROOT__/pkg/broken.py", "reason": "syntax error while parsing AST from file"}],
+  "results": [
+    {
+      "filename": "__ROOT__/pkg/core.py",
+      "issue_confidence": "HIGH",
+      "issue_severity": "HIGH",
+      "issue_text": "subprocess call with shell=True identified, security issue.",
+      "line_number": 33,
+      "test_id": "B602"
+    },
+    {
+      "filename": "__ROOT__/pkg/core.py",
+      "issue_confidence": "UNDEFINED",
+      "issue_severity": "UNDEFINED",
+      "issue_text": "Something bandit could not rate.",
+      "line_number": 5,
+      "test_id": "B999"
+    }
+  ]
+}

@@ -1,0 +1,245 @@
+@import "tailwindcss";
+
+/*
+ * RepoSentinel light theme.
+ * Every text color here keeps 4.5:1 on both `surface` and `canvas`; `faint` is for disabled and
+ * decorative marks only. The accent is a deep emerald so white type on it stays readable.
+ */
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, "Cascadia Code", monospace;
+
+  /* Surfaces */
+  --color-canvas: #f5f7f8;
+  --color-surface: #ffffff;
+  --color-subtle: #f0f3f5;
+  --color-sunken: #e9edf0;
+  --color-line: #e2e7eb;
+  --color-line-strong: #cbd3da;
+
+  /* Text */
+  --color-ink: #0e1726;
+  --color-ink-2: #3b4656;
+  --color-muted: #5b6676;
+  --color-faint: #98a2b0;
+
+  /* Brand */
+  --color-accent: #047857;
+  --color-accent-strong: #065f46;
+  --color-accent-bright: #10b981;
+  --color-accent-soft: #ecfdf5;
+  --color-accent-line: #a7f3d0;
+
+  /* Status */
+  --color-critical: #c81e3a;
+  --color-high: #c2410c;
+  --color-medium: #a16207;
+  --color-low: #0369a1;
+  --color-info: #52525b;
+  --color-replan: #6d28d9;
+
+  /* Status tints for card and badge grounds */
+  --color-critical-soft: #fff1f2;
+  --color-high-soft: #fff7ed;
+  --color-medium-soft: #fffbeb;
+  --color-medium-tint: #fef3c7;
+  --color-low-soft: #f0f9ff;
+  --color-replan-soft: #f5f3ff;
+
+  /* Legacy names kept so older code keeps compiling */
+  --color-base: var(--color-canvas);
+  --color-raised: var(--color-surface);
+
+  --shadow-card: 0 1px 2px rgb(14 23 38 / 0.04), 0 4px 16px -6px rgb(14 23 38 / 0.08);
+  --shadow-float: 0 2px 6px rgb(14 23 38 / 0.05), 0 24px 48px -16px rgb(14 23 38 / 0.18);
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    background: var(--color-canvas);
+  }
+
+  body {
+    min-height: 100dvh;
+    font-family: var(--font-sans);
+    font-feature-settings: "cv11", "ss03";
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button:not(:disabled),
+  summary,
+  label {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: rgb(16 185 129 / 0.22);
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(14 23 38 / 0.18) transparent;
+  }
+}
+
+@layer components {
+  /* The wallpaper: slow drifting light, under the network canvas drawn by LiveBackdrop. */
+  .backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    overflow: hidden;
+    background: var(--color-canvas);
+  }
+
+  .backdrop .orb {
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(70px);
+    opacity: 0.55;
+    will-change: transform;
+  }
+
+  .backdrop .orb-a {
+    width: 46rem;
+    height: 46rem;
+    left: -12rem;
+    top: -20rem;
+    background: radial-gradient(circle, rgb(16 185 129 / 0.32), transparent 65%);
+    animation: drift-a 26s ease-in-out infinite alternate;
+  }
+
+  .backdrop .orb-b {
+    width: 40rem;
+    height: 40rem;
+    right: -14rem;
+    top: 10%;
+    background: radial-gradient(circle, rgb(56 189 248 / 0.26), transparent 65%);
+    animation: drift-b 32s ease-in-out infinite alternate;
+  }
+
+  .backdrop .orb-c {
+    width: 34rem;
+    height: 34rem;
+    left: 30%;
+    bottom: -22rem;
+    background: radial-gradient(circle, rgb(251 191 36 / 0.16), transparent 65%);
+    animation: drift-c 38s ease-in-out infinite alternate;
+  }
+
+  .backdrop canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Fades the network out under the content column so text never sits on lines. */
+  .backdrop .veil {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(60rem 36rem at 50% 45%, rgb(245 247 248 / 0.72), transparent 75%);
+  }
+
+  .glass {
+    border: 1px solid var(--color-line);
+    background: rgb(255 255 255 / 0.86);
+    backdrop-filter: blur(14px) saturate(1.2);
+    box-shadow: var(--shadow-card);
+  }
+
+  .panel {
+    border: 1px solid var(--color-line);
+    background: rgb(255 255 255 / 0.78);
+    backdrop-filter: blur(14px) saturate(1.2);
+    border-radius: 1rem;
+    box-shadow: var(--shadow-card);
+  }
+
+  .label {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+
+  .prose-audit {
+    font-size: 0.875rem;
+    line-height: 1.65;
+    color: var(--color-ink-2);
+    overflow-wrap: anywhere;
+  }
+
+  .prose-audit > * + * {
+    margin-top: 0.75rem;
+  }
+
+  .prose-audit ul {
+    list-style: disc;
+    padding-left: 1.25rem;
+  }
+
+  .prose-audit ol {
+    list-style: decimal;
+    padding-left: 1.25rem;
+  }
+
+  .prose-audit a {
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .prose-audit :not(pre) > code {
+    font-family: var(--font-mono);
+    font-size: 0.8125em;
+    padding: 0.1em 0.35em;
+    border-radius: 0.3rem;
+    background: var(--color-subtle);
+    color: var(--color-ink);
+  }
+
+  .prose-audit pre {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    line-height: 1.6;
+    padding: 0.85rem 1rem;
+    border-radius: 0.6rem;
+    border: 1px solid var(--color-line);
+    background: var(--color-subtle);
+    overflow-x: auto;
+  }
+}
+
+@keyframes drift-a {
+  to {
+    transform: translate(18vw, 12vh) scale(1.1);
+  }
+}
+
+@keyframes drift-b {
+  to {
+    transform: translate(-16vw, 18vh) scale(0.92);
+  }
+}
+
+@keyframes drift-c {
+  to {
+    transform: translate(-14vw, -10vh) scale(1.15);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .backdrop .orb {
+    animation: none;
+  }
+}

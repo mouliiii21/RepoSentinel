@@ -1,0 +1,417 @@
+[
+ {
+  "id": "obs_1",
+  "step_id": "s1",
+  "tool": "github_repo",
+  "args": {
+   "action": "get_metadata",
+   "repo_url": "https://github.com/kennethreitz/records"
+  },
+  "ok": true,
+  "summary": "Repository kennethreitz/records: SQL for Humans\u2122\nPrimary language: Python\nSize: 0.2 MB, default branch: master\nStars: 7214, open issues: 53, license: ISC\nLast push: 2026-02-09T03:57:09Z, archived: no\nGitHub API calls remaining: 53 of 60",
+  "full": {
+   "action": "get_metadata",
+   "repo": "kennethreitz/records",
+   "metadata": {
+    "full_name": "kennethreitz/records",
+    "description": "SQL for Humans\u2122",
+    "default_branch": "master",
+    "size_kb": 201,
+    "primary_language": "Python",
+    "stars": 7214,
+    "open_issues": 53,
+    "last_push": "2026-02-09T03:57:09Z",
+    "archived": false,
+    "license": "ISC"
+   },
+   "tree": null,
+   "file": null,
+   "rate_limit": {
+    "limit": 60,
+    "remaining": 53,
+    "resets_in_s": 3433
+   }
+  },
+  "error": null,
+  "duration_ms": 496
+ },
+ {
+  "id": "obs_2",
+  "step_id": "s2",
+  "tool": "github_repo",
+  "args": {
+   "action": "list_tree",
+   "repo_url": "https://github.com/kennethreitz/records"
+  },
+  "ok": true,
+  "summary": "kennethreitz/records: 21 files, 9 Python files (29 KB of Python)\nPython files by top-level location: tests (6), . (2), examples (1)\nTests present: yes, CI configuration present: yes\nNotable files: .travis.yml, LICENSE, README.md, README.rst, requirements.txt, setup.py, tox.ini, .github/workflows/ci.yml",
+  "full": {
+   "action": "list_tree",
+   "repo": "kennethreitz/records",
+   "metadata": null,
+   "tree": {
+    "file_count": 21,
+    "python_file_count": 9,
+    "python_bytes": 30063,
+    "top_level_python": [
+     {
+      "path": "tests",
+      "python_files": 6
+     },
+     {
+      "path": ".",
+      "python_files": 2
+     },
+     {
+      "path": "examples",
+      "python_files": 1
+     }
+    ],
+    "notable_files": [
+     ".travis.yml",
+     "LICENSE",
+     "README.md",
+     "README.rst",
+     "requirements.txt",
+     "setup.py",
+     "tox.ini",
+     ".github/workflows/ci.yml"
+    ],
+    "has_tests": true,
+    "has_ci": true,
+    "truncated": false,
+    "python_files": [
+     "examples/randomuser-sqlite.py",
+     "records.py",
+     "setup.py",
+     "tests/__init__.py",
+     "tests/conftest.py",
+     "tests/test_105.py",
+     "tests/test_69.py",
+     "tests/test_records.py",
+     "tests/test_transactions.py"
+    ]
+   },
+   "file": null,
+   "rate_limit": {
+    "limit": 60,
+    "remaining": 52,
+    "resets_in_s": 3432
+   }
+  },
+  "error": null,
+  "duration_ms": 363
+ },
+ {
+  "id": "obs_3",
+  "step_id": "s3",
+  "tool": "static_analysis",
+  "args": {
+   "repo_url": "https://github.com/kennethreitz/records",
+   "analyzers": [
+    "ruff",
+    "radon",
+    "bandit"
+   ]
+  },
+  "ok": true,
+  "summary": "kennethreitz/records path .: 9 Python files\nruff: ok, 14 issues\nradon: ok, 1 issues\nbandit: ok, 27 issues\nIssues kept: 17 (high 1, medium 8, low 8). Issues in test code left out: 25\nMost frequent rules: ruff:B904 x3, bandit:B605 x2, bandit:B113 x1, bandit:B608 x1, ruff:F401 x1, ruff:B905 x1, ruff:PLW2901 x1, bandit:B101 x1, bandit:B607 x1, radon:CC-C x1, ruff:SIM103 x1, ruff:E722 x1, ruff:SIM905 x1, ruff:C408 x1\nTop issues (17 of 17):\n[high, confidence high] bandit:B605 setup.py:41 Starting a process with a shell, possible injection detected, security issue.\n[medium, confidence low] bandit:B113 examples/randomuser-sqlite.py:9 Call to requests without timeout\n[medium, confidence low] bandit:B608 records.py:463 Possible SQL injection vector through string-based query construction.\n[medium] ruff:F401 examples/randomuser-sqlite.py:4 `json` imported but unused\n[medium] ruff:B904 records.py:71 Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling\n[medium] ruff:B905 records.py:87 `zip()` without an explicit `strict=` parameter\n[medium] ruff:B904 records.py:146 Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling\n[medium] ruff:PLW2901 records.py:190 `for` loop variable `row` overwritten by assignment target\n[medium] ruff:B904 records.py:222 Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling\n[low, confidence high] bandit:B101 records.py:35 Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.\n[low, confidence high] bandit:B605 setup.py:44 Starting a process with a shell: Seems safe, but may be changed in the future, consider rewriting without shell\n[low, confidence high] bandit:B607 setup.py:44 Starting a process with a partial executable path\n[low] radon:CC-C records.py:460 function cli has cyclomatic complexity 12\n[low] ruff:SIM103 records.py:20 Return the condition `bool(isclass(obj) and issubclass(obj, Exception))` directly\n[low] ruff:E722 records.py:344 Do not use bare `except`\n[low] ruff:SIM905 records.py:461 Consider using a list literal instead of `str.split`\n[low] ruff:C408 records.py:493 Unnecessary `dict()` call (rewrite as a literal)",
+  "full": {
+   "repo": "kennethreitz/records",
+   "path": ".",
+   "python_file_count": 9,
+   "runs": [
+    {
+     "analyzer": "ruff",
+     "ok": true,
+     "issue_count": 14,
+     "error_kind": null,
+     "error": null
+    },
+    {
+     "analyzer": "radon",
+     "ok": true,
+     "issue_count": 1,
+     "error_kind": null,
+     "error": null
+    },
+    {
+     "analyzer": "bandit",
+     "ok": true,
+     "issue_count": 27,
+     "error_kind": null,
+     "error": null
+    }
+   ],
+   "issues": [
+    {
+     "analyzer": "bandit",
+     "rule_id": "B605",
+     "message": "Starting a process with a shell, possible injection detected, security issue.",
+     "file": "setup.py",
+     "line": 41,
+     "severity": "high",
+     "confidence": "high"
+    },
+    {
+     "analyzer": "bandit",
+     "rule_id": "B113",
+     "message": "Call to requests without timeout",
+     "file": "examples/randomuser-sqlite.py",
+     "line": 9,
+     "severity": "medium",
+     "confidence": "low"
+    },
+    {
+     "analyzer": "bandit",
+     "rule_id": "B608",
+     "message": "Possible SQL injection vector through string-based query construction.",
+     "file": "records.py",
+     "line": 463,
+     "severity": "medium",
+     "confidence": "low"
+    },
+    {
+     "analyzer": "ruff",
+     "rule_id": "F401",
+     "message": "`json` imported but unused",
+     "file": "examples/randomuser-sqlite.py",
+     "line": 4,
+     "severity": "medium",
+     "confidence": null
+    },
+    {
+     "analyzer": "ruff",
+     "rule_id": "B904",
+     "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+     "file": "records.py",
+     "line": 71,
+     "severity": "medium",
+     "confidence": null
+    },
+    {
+     "analyzer": "ruff",
+     "rule_id": "B905",
+     "message": "`zip()` without an explicit `strict=` parameter",
+     "file": "records.py",
+     "line": 87,
+     "severity": "medium",
+     "confidence": null
+    },
+    {
+     "analyzer": "ruff",
+     "rule_id": "B904",
+     "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+     "file": "records.py",
+     "line": 146,
+     "severity": "medium",
+     "confidence": null
+    },
+    {
+     "analyzer": "ruff",
+     "rule_id": "PLW2901",
+     "message": "`for` loop variable `row` overwritten by assignment target",
+     "file": "records.py",
+     "line": 190,
+     "severity": "medium",
+     "confidence": null
+    },
+    {
+     "analyzer": "ruff",
+     "rule_id": "B904",
+     "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+     "file": "records.py",
+     "line": 222,
+     "severity": "medium",
+     "confidence": null
+    },
+    {
+     "analyzer": "bandit",
+     "rule_id": "B101",
+     "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+     "file": "records.py",
+     "line": 35,
+     "severity": "low",
+     "confidence": "high"
+    },
+    {
+     "analyzer": "bandit",
+     "rule_id": "B605",
+     "message": "Starting a process with a shell: Seems safe, but may be changed in the future, consider rewriting without shell",
+     "file": "setup.py",
+     "line": 44,
+     "severity": "low",
+     "confidence": "high"
+    },
+    {
+     "analyzer": "bandit",
+     "rule_id": "B607",
+     "message": "Starting a process with a partial executable path",
+     "file": "setup.py",
+     "line": 44,
+     "severity": "low",
+     "confidence": "high"
+    },
+    {
+     "analyzer": "radon",
+     "rule_id": "CC-C",
+     "message": "function cli has cyclomatic complexity 12",
+     "file": "records.py",
+     "line": 460,
+     "severity": "low",
+     "confidence": null
+    },
+    {
+     "analyzer": "ruff",
+     "rule_id": "SIM103",
+     "message": "Return the condition `bool(isclass(obj) and issubclass(obj, Exception))` directly",
+     "file": "records.py",
+     "line": 20,
+     "severity": "low",
+     "confidence": null
+    },
+    {
+     "analyzer": "ruff",
+     "rule_id": "E722",
+     "message": "Do not use bare `except`",
+     "file": "records.py",
+     "line": 344,
+     "severity": "low",
+     "confidence": null
+    },
+    {
+     "analyzer": "ruff",
+     "rule_id": "SIM905",
+     "message": "Consider using a list literal instead of `str.split`",
+     "file": "records.py",
+     "line": 461,
+     "severity": "low",
+     "confidence": null
+    },
+    {
+     "analyzer": "ruff",
+     "rule_id": "C408",
+     "message": "Unnecessary `dict()` call (rewrite as a literal)",
+     "file": "records.py",
+     "line": 493,
+     "severity": "low",
+     "confidence": null
+    }
+   ],
+   "test_issues_excluded": 25,
+   "warnings": []
+  },
+  "error": null,
+  "duration_ms": 2084
+ },
+ {
+  "id": "obs_4",
+  "step_id": "s4",
+  "tool": "dependency_check",
+  "args": {
+   "repo_url": "https://github.com/kennethreitz/records"
+  },
+  "ok": true,
+  "summary": "kennethreitz/records: 1 declared dependencies in requirements.txt\nPackages looked up on PyPI: 1, skipped: 0\nPresent but not parsed by this tool: setup.py\nCounts: unpinned 1, outdated 0, latest_excluded 0, yanked 0, version_not_found 0, not_found_on_pypi 0, external_source 0, lookup_failed 0\npytest (no constraint) [unpinned] latest 9.2.0, requirements.txt main\nWarning: requirements.txt: skipped '-e .[pg]'",
+  "full": {
+   "repo": "kennethreitz/records",
+   "manifests": [
+    "requirements.txt"
+   ],
+   "unsupported_manifests": [
+    "setup.py"
+   ],
+   "dependencies": [
+    {
+     "name": "pytest",
+     "specifier": "",
+     "manifest": "requirements.txt",
+     "group": "main",
+     "pinned_version": null,
+     "latest_version": "9.2.0",
+     "flags": [
+      "unpinned"
+     ],
+     "note": null
+    }
+   ],
+   "packages_checked": 1,
+   "packages_skipped": 0,
+   "warnings": [
+    "requirements.txt: skipped '-e .[pg]'"
+   ]
+  },
+  "error": null,
+  "duration_ms": 380
+ },
+ {
+  "id": "obs_5",
+  "step_id": "s5",
+  "tool": "github_repo",
+  "args": {
+   "action": "read_file",
+   "repo_url": "https://github.com/kennethreitz/records",
+   "path": "setup.py",
+   "start_line": 25,
+   "end_line": 55
+  },
+  "ok": true,
+  "summary": "setup.py lines 25-55 of 106\n25:         print(\"\\033[1m{}\\033[0m\".format(s))\n26: \n27:     def initialize_options(self):\n28:         pass\n29: \n30:     def finalize_options(self):\n31:         pass\n32: \n33:     def run(self):\n34:         try:\n35:             self.status(\"Removing previous builds...\")\n36:             rmtree(os.path.join(here, \"dist\"))\n37:         except FileNotFoundError:\n38:             pass\n39: \n40:         self.status(\"Building Source and Wheel (universal) distribution...\")\n41:         os.system(\"{} setup.py sdist bdist_wheel --universal\".format(sys.executable))\n42: \n43:         self.status(\"Uploading the package to PyPi via Twine...\")\n44:         os.system(\"twine upload dist/*\")\n45: \n46:         sys.exit()\n47: \n48: \n49: requires = [\n50:     \"SQLAlchemy>=2.0\",\n51:     \"tablib>=0.11.4\",\n52:     \"openpyxl>2.6.0\",  # https://github.com/kennethreitz-archive/records/pull/184#issuecomment-606207851\n53:     \"docopt\",\n54: ]\n55: version = \"0.6.0\"",
+  "full": {
+   "action": "read_file",
+   "repo": "kennethreitz/records",
+   "metadata": null,
+   "tree": null,
+   "file": {
+    "path": "setup.py",
+    "content": "        print(\"\\033[1m{}\\033[0m\".format(s))\n\n    def initialize_options(self):\n        pass\n\n    def finalize_options(self):\n        pass\n\n    def run(self):\n        try:\n            self.status(\"Removing previous builds...\")\n            rmtree(os.path.join(here, \"dist\"))\n        except FileNotFoundError:\n            pass\n\n        self.status(\"Building Source and Wheel (universal) distribution...\")\n        os.system(\"{} setup.py sdist bdist_wheel --universal\".format(sys.executable))\n\n        self.status(\"Uploading the package to PyPi via Twine...\")\n        os.system(\"twine upload dist/*\")\n\n        sys.exit()\n\n\nrequires = [\n    \"SQLAlchemy>=2.0\",\n    \"tablib>=0.11.4\",\n    \"openpyxl>2.6.0\",  # https://github.com/kennethreitz-archive/records/pull/184#issuecomment-606207851\n    \"docopt\",\n]\nversion = \"0.6.0\"",
+    "start_line": 25,
+    "end_line": 55,
+    "total_lines": 106,
+    "truncated": false
+   },
+   "rate_limit": {
+    "limit": 60,
+    "remaining": 52,
+    "resets_in_s": 3432
+   }
+  },
+  "error": null,
+  "duration_ms": 681
+ },
+ {
+  "id": "obs_6",
+  "step_id": "s6",
+  "tool": "github_repo",
+  "args": {
+   "action": "read_file",
+   "repo_url": "https://github.com/kennethreitz/records",
+   "path": "records.py",
+   "start_line": 445,
+   "end_line": 480
+  },
+  "ok": true,
+  "summary": "records.py lines 445-480 of 562\n445: \n446:         return self._conn.begin()\n447: \n448: \n449: def _reduce_datetimes(row):\n450:     \"\"\"Receives a row, converts datetimes to strings.\"\"\"\n451: \n452:     row = list(row)\n453: \n454:     for i, element in enumerate(row):\n455:         if hasattr(element, \"isoformat\"):\n456:             row[i] = element.isoformat()\n457:     return tuple(row)\n458: \n459: \n460: def cli():\n461:     supported_formats = \"csv tsv json yaml html xls xlsx dbf latex ods\".split()\n462:     formats_lst = \", \".join(supported_formats)\n463:     cli_docs = \"\"\"Records: SQL for Humans\u2122\n464: A Kenneth Reitz project.\n465: \n466: Usage:\n467:   records <query> [<format>] [<params>...] [--url=<url>]\n468:   records (-h | --help)\n469: \n470: Options:\n471:   -h --help     Show this screen.\n472:   --url=<url>   The database URL to use. Defaults to $DATABASE_URL.\n473: \n474: Supported Formats:\n475:    %(formats_lst)s\n476: \n477:    Note: xls, xlsx, dbf, and ods formats are binary, and should only be\n478:          used with redirected output e.g. '$ records sql xls > sql.xls'.\n479: \n480: Query Parameters:",
+  "full": {
+   "action": "read_file",
+   "repo": "kennethreitz/records",
+   "metadata": null,
+   "tree": null,
+   "file": {
+    "path": "records.py",
+    "content": "\n        return self._conn.begin()\n\n\ndef _reduce_datetimes(row):\n    \"\"\"Receives a row, converts datetimes to strings.\"\"\"\n\n    row = list(row)\n\n    for i, element in enumerate(row):\n        if hasattr(element, \"isoformat\"):\n            row[i] = element.isoformat()\n    return tuple(row)\n\n\ndef cli():\n    supported_formats = \"csv tsv json yaml html xls xlsx dbf latex ods\".split()\n    formats_lst = \", \".join(supported_formats)\n    cli_docs = \"\"\"Records: SQL for Humans\u2122\nA Kenneth Reitz project.\n\nUsage:\n  records <query> [<format>] [<params>...] [--url=<url>]\n  records (-h | --help)\n\nOptions:\n  -h --help     Show this screen.\n  --url=<url>   The database URL to use. Defaults to $DATABASE_URL.\n\nSupported Formats:\n   %(formats_lst)s\n\n   Note: xls, xlsx, dbf, and ods formats are binary, and should only be\n         used with redirected output e.g. '$ records sql xls > sql.xls'.\n\nQuery Parameters:",
+    "start_line": 445,
+    "end_line": 480,
+    "total_lines": 562,
+    "truncated": false
+   },
+   "rate_limit": {
+    "limit": 60,
+    "remaining": 52,
+    "resets_in_s": 3432
+   }
+  },
+  "error": null,
+  "duration_ms": 45
+ }
+]

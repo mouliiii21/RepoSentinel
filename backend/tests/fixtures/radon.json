@@ -1,0 +1,8 @@
+{
+  "__ROOT__/pkg/core.py": [
+    {"type": "function", "rank": "F", "name": "dispatch", "lineno": 80, "complexity": 44, "col_offset": 0, "endline": 190, "closures": []},
+    {"type": "class", "rank": "C", "name": "Parser", "lineno": 200, "complexity": 12, "col_offset": 0, "endline": 260, "methods": []},
+    {"type": "method", "rank": "D", "name": "parse", "classname": "Parser", "lineno": 210, "complexity": 22, "col_offset": 4, "endline": 255, "closures": []}
+  ],
+  "__ROOT__/pkg/broken.py": {"error": "invalid syntax (<unknown>, line 3)"}
+}

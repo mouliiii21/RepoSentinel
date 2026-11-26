@@ -1,0 +1,20 @@
+[
+ {
+  "id": "obs_1",
+  "step_id": "s1",
+  "tool": "github_repo",
+  "args": {
+   "action": "get_metadata",
+   "repo_url": "https://github.com/pallets/quicksilver"
+  },
+  "ok": false,
+  "summary": "Error (not_found): repository pallets/quicksilver does not exist or is private",
+  "full": null,
+  "error": {
+   "kind": "not_found",
+   "message": "repository pallets/quicksilver does not exist or is private",
+   "details": {}
+  },
+  "duration_ms": 578
+ }
+]

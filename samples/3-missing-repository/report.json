@@ -1,0 +1,66 @@
+{
+  "goal": "Audit https://github.com/pallets/quicksilver for security issues.",
+  "repo": "https://github.com/pallets/quicksilver",
+  "run_id": "20261125-210000-06cf",
+  "status": "unable",
+  "started_at": "2026-11-25T21:00:00.258992Z",
+  "duration_s": 3.9,
+  "model_used": "qwen/qwen3.8-27b, openai/gpt-oss-20b",
+  "prompt_version": "2026-11-26.10",
+  "summary": "The audit could not be performed because the repository pallets/quicksilver does not exist or is private. No findings or recommendations can be provided.",
+  "plan_overview": [
+    {
+      "id": "s1",
+      "title": "Retrieve repository metadata",
+      "tool": "github_repo",
+      "rationale": "Confirm repository size and status before deeper analysis.",
+      "status": "failed",
+      "reason": "The tool correctly reported that the repository does not exist or is private, which is a sound result for the given arguments. Since the repository cannot be accessed, the remaining steps cannot proceed as planned."
+    }
+  ],
+  "findings": [],
+  "dismissed_warnings": [],
+  "top_recommendations": [],
+  "recovery_log": [
+    {
+      "stage": "llm",
+      "step_id": null,
+      "failure": "qwen/qwen3.8-27b returned HTTP 429: Request too large for model `qwen/qwen3.8-27b` in organization `org_hidden` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 2365. The request's expected output tokens exceed the enforced limit; reduce max_tokens (or the request's expected output",
+      "action": "Used openai/gpt-oss-20b instead of qwen/qwen3.8-27b",
+      "outcome": "openai/gpt-oss-20b answered",
+      "count": 1
+    },
+    {
+      "stage": "step",
+      "step_id": "s1",
+      "failure": "Error (not_found): repository pallets/quicksilver does not exist or is private",
+      "action": "replan: The tool correctly reported that the repository does not exist or is private, which is a sound result for the given arguments. Since the repository cannot be accessed, the remaining steps cannot proceed as planned.",
+      "outcome": "Plan revised: 3 steps removed, 0 added",
+      "count": 1
+    },
+    {
+      "stage": "llm",
+      "step_id": null,
+      "failure": "qwen/qwen3.8-27b returned HTTP 429: Request too large for model `qwen/qwen3.8-27b` in organization `org_hidden` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 1975. The request's expected output tokens exceed the enforced limit; reduce max_tokens (or the request's expected output",
+      "action": "Used openai/gpt-oss-20b instead of qwen/qwen3.8-27b",
+      "outcome": "openai/gpt-oss-20b answered",
+      "count": 2
+    }
+  ],
+  "limitations": [
+    "Unable to access repository metadata; repository not found or private, so no code was retrieved for analysis."
+  ],
+  "stats": {
+    "tool_calls": 1,
+    "llm_calls": 5,
+    "retries": 0,
+    "replans": 1,
+    "llm_repairs": 0,
+    "model_fallbacks": 3,
+    "tokens_in": 4833,
+    "tokens_out": 691,
+    "findings_dropped_ungrounded": 0,
+    "locations_removed": 0,
+    "severities_capped": 0
+  }
+}

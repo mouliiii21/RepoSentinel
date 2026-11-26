@@ -1,0 +1,588 @@
+[
+ {
+  "id": "obs_1",
+  "step_id": "s1",
+  "tool": "github_repo",
+  "args": {
+   "action": "get_metadata",
+   "repo_url": "https://github.com/pallets/itsdangerous"
+  },
+  "ok": true,
+  "summary": "Repository pallets/itsdangerous: Safely pass trusted data to untrusted environments and back.\nPrimary language: Python\nSize: 0.9 MB, default branch: main\nStars: 3145, open issues: 4, license: BSD-3-Clause\nLast push: 2025-06-14T20:35:46Z, archived: no\nGitHub API calls remaining: 47 of 60",
+  "full": {
+   "action": "get_metadata",
+   "repo": "pallets/itsdangerous",
+   "metadata": {
+    "full_name": "pallets/itsdangerous",
+    "description": "Safely pass trusted data to untrusted environments and back.",
+    "default_branch": "main",
+    "size_kb": 894,
+    "primary_language": "Python",
+    "stars": 3145,
+    "open_issues": 4,
+    "last_push": "2025-06-14T20:35:46Z",
+    "archived": false,
+    "license": "BSD-3-Clause"
+   },
+   "tree": null,
+   "file": null,
+   "rate_limit": {
+    "limit": 60,
+    "remaining": 47,
+    "resets_in_s": 2311
+   }
+  },
+  "error": null,
+  "duration_ms": 520
+ },
+ {
+  "id": "obs_2",
+  "step_id": "s2",
+  "tool": "github_repo",
+  "args": {
+   "action": "list_tree",
+   "repo_url": "https://github.com/pallets/itsdangerous"
+  },
+  "ok": true,
+  "summary": "pallets/itsdangerous: 50 files, 15 Python files (58 KB of Python)\nPython files by top-level location: src (8), tests (6), docs (1)\nTests present: yes, CI configuration present: yes\nNotable files: .pre-commit-config.yaml, LICENSE.txt, README.md, pyproject.toml, uv.lock, docs/license.rst, .github/workflows/lock.yaml, .github/workflows/pre-commit.yaml, .github/workflows/publish.yaml, .github/workflows/tests.yaml",
+  "full": {
+   "action": "list_tree",
+   "repo": "pallets/itsdangerous",
+   "metadata": null,
+   "tree": {
+    "file_count": 50,
+    "python_file_count": 15,
+    "python_bytes": 59563,
+    "top_level_python": [
+     {
+      "path": "src",
+      "python_files": 8
+     },
+     {
+      "path": "tests",
+      "python_files": 6
+     },
+     {
+      "path": "docs",
+      "python_files": 1
+     }
+    ],
+    "notable_files": [
+     ".pre-commit-config.yaml",
+     "LICENSE.txt",
+     "README.md",
+     "pyproject.toml",
+     "uv.lock",
+     "docs/license.rst",
+     ".github/workflows/lock.yaml",
+     ".github/workflows/pre-commit.yaml",
+     ".github/workflows/publish.yaml",
+     ".github/workflows/tests.yaml"
+    ],
+    "has_tests": true,
+    "has_ci": true,
+    "truncated": false,
+    "python_files": [
+     "docs/conf.py",
+     "src/itsdangerous/__init__.py",
+     "src/itsdangerous/_json.py",
+     "src/itsdangerous/encoding.py",
+     "src/itsdangerous/exc.py",
+     "src/itsdangerous/serializer.py",
+     "src/itsdangerous/signer.py",
+     "src/itsdangerous/timed.py",
+     "src/itsdangerous/url_safe.py",
+     "tests/test_itsdangerous/__init__.py",
+     "tests/test_itsdangerous/test_encoding.py",
+     "tests/test_itsdangerous/test_serializer.py",
+     "tests/test_itsdangerous/test_signer.py",
+     "tests/test_itsdangerous/test_timed.py",
+     "tests/test_itsdangerous/test_url_safe.py"
+    ]
+   },
+   "file": null,
+   "rate_limit": {
+    "limit": 60,
+    "remaining": 46,
+    "resets_in_s": 2311
+   }
+  },
+  "error": null,
+  "duration_ms": 384
+ },
+ {
+  "id": "obs_3",
+  "step_id": "s3",
+  "tool": "static_analysis",
+  "args": {
+   "repo_url": "https://github.com/pallets/itsdangerous",
+   "analyzers": [
+    "bandit"
+   ],
+   "include_tests": false
+  },
+  "ok": false,
+  "summary": "Error (timeout): static_analysis did not finish within 2 seconds [timeout_s: 2.0]",
+  "full": null,
+  "error": {
+   "kind": "timeout",
+   "message": "static_analysis did not finish within 2 seconds",
+   "details": {
+    "timeout_s": 2.0
+   }
+  },
+  "duration_ms": 2006
+ },
+ {
+  "id": "obs_4",
+  "step_id": "s3",
+  "tool": "static_analysis",
+  "args": {
+   "repo_url": "https://github.com/pallets/itsdangerous",
+   "analyzers": [
+    "bandit"
+   ],
+   "include_tests": false
+  },
+  "ok": true,
+  "summary": "pallets/itsdangerous path .: 15 Python files\nbandit: ok, 68 issues\nIssues kept: 2 (high 1, medium 0, low 1). Issues in test code left out: 66\nMost frequent rules: bandit:B324 x1, bandit:B110 x1\nTop issues (2 of 2):\n[high, confidence high] bandit:B324 src/itsdangerous/signer.py:45 Use of weak SHA1 hash for security. Consider usedforsecurity=False\n[low, confidence high] bandit:B110 src/itsdangerous/timed.py:114 Try, Except, Pass detected.",
+  "full": {
+   "repo": "pallets/itsdangerous",
+   "path": ".",
+   "python_file_count": 15,
+   "runs": [
+    {
+     "analyzer": "bandit",
+     "ok": true,
+     "issue_count": 68,
+     "error_kind": null,
+     "error": null
+    }
+   ],
+   "issues": [
+    {
+     "analyzer": "bandit",
+     "rule_id": "B324",
+     "message": "Use of weak SHA1 hash for security. Consider usedforsecurity=False",
+     "file": "src/itsdangerous/signer.py",
+     "line": 45,
+     "severity": "high",
+     "confidence": "high"
+    },
+    {
+     "analyzer": "bandit",
+     "rule_id": "B110",
+     "message": "Try, Except, Pass detected.",
+     "file": "src/itsdangerous/timed.py",
+     "line": 114,
+     "severity": "low",
+     "confidence": "high"
+    }
+   ],
+   "test_issues_excluded": 66,
+   "warnings": []
+  },
+  "error": null,
+  "duration_ms": 2319
+ },
+ {
+  "id": "obs_5",
+  "step_id": "s4",
+  "tool": "github_repo",
+  "args": {
+   "action": "read_file",
+   "repo_url": "https://github.com/pallets/itsdangerous",
+   "path": "itsdangerous/__init__.py",
+   "start_line": 1,
+   "end_line": 200
+  },
+  "ok": false,
+  "summary": "Error (not_found): file 'itsdangerous/__init__.py' in pallets/itsdangerous does not exist or is private",
+  "full": null,
+  "error": {
+   "kind": "not_found",
+   "message": "file 'itsdangerous/__init__.py' in pallets/itsdangerous does not exist or is private",
+   "details": {}
+  },
+  "duration_ms": 1505
+ },
+ {
+  "id": "obs_6",
+  "step_id": "s4",
+  "tool": "github_repo",
+  "args": {
+   "action": "read_file",
+   "repo_url": "https://github.com/pallets/itsdangerous",
+   "path": "src/itsdangerous/__init__.py",
+   "start_line": 1,
+   "end_line": 200
+  },
+  "ok": true,
+  "summary": "src/itsdangerous/__init__.py lines 1-17 of 17\n1: from .encoding import base64_decode as base64_decode\n2: from .encoding import base64_encode as base64_encode\n3: from .encoding import want_bytes as want_bytes\n4: from .exc import BadData as BadData\n5: from .exc import BadHeader as BadHeader\n6: from .exc import BadPayload as BadPayload\n7: from .exc import BadSignature as BadSignature\n8: from .exc import BadTimeSignature as BadTimeSignature\n9: from .exc import SignatureExpired as SignatureExpired\n10: from .serializer import Serializer as Serializer\n11: from .signer import HMACAlgorithm as HMACAlgorithm\n12: from .signer import NoneAlgorithm as NoneAlgorithm\n13: from .signer import Signer as Signer\n14: from .timed import TimedSerializer as TimedSerializer\n15: from .timed import TimestampSigner as TimestampSigner\n16: from .url_safe import URLSafeSerializer as URLSafeSerializer\n17: from .url_safe import URLSafeTimedSerializer as URLSafeTimedSerializer",
+  "full": {
+   "action": "read_file",
+   "repo": "pallets/itsdangerous",
+   "metadata": null,
+   "tree": null,
+   "file": {
+    "path": "src/itsdangerous/__init__.py",
+    "content": "from .encoding import base64_decode as base64_decode\nfrom .encoding import base64_encode as base64_encode\nfrom .encoding import want_bytes as want_bytes\nfrom .exc import BadData as BadData\nfrom .exc import BadHeader as BadHeader\nfrom .exc import BadPayload as BadPayload\nfrom .exc import BadSignature as BadSignature\nfrom .exc import BadTimeSignature as BadTimeSignature\nfrom .exc import SignatureExpired as SignatureExpired\nfrom .serializer import Serializer as Serializer\nfrom .signer import HMACAlgorithm as HMACAlgorithm\nfrom .signer import NoneAlgorithm as NoneAlgorithm\nfrom .signer import Signer as Signer\nfrom .timed import TimedSerializer as TimedSerializer\nfrom .timed import TimestampSigner as TimestampSigner\nfrom .url_safe import URLSafeSerializer as URLSafeSerializer\nfrom .url_safe import URLSafeTimedSerializer as URLSafeTimedSerializer",
+    "start_line": 1,
+    "end_line": 17,
+    "total_lines": 17,
+    "truncated": false
+   },
+   "rate_limit": {
+    "limit": 60,
+    "remaining": 46,
+    "resets_in_s": 2311
+   }
+  },
+  "error": null,
+  "duration_ms": 334
+ },
+ {
+  "id": "obs_7",
+  "step_id": "s5",
+  "tool": "github_repo",
+  "args": {
+   "action": "read_file",
+   "repo_url": "https://github.com/pallets/itsdangerous",
+   "path": "src/itsdangerous/signer.py",
+   "start_line": 35,
+   "end_line": 55
+  },
+  "ok": true,
+  "summary": "src/itsdangerous/signer.py lines 35-55 of 266\n35: \n36:     def get_signature(self, key: bytes, value: bytes) -> bytes:\n37:         return b\"\"\n38: \n39: \n40: def _lazy_sha1(string: bytes = b\"\") -> t.Any:\n41:     \"\"\"Don't access ``hashlib.sha1`` until runtime. FIPS builds may not include\n42:     SHA-1, in which case the import and use as a default would fail before the\n43:     developer can configure something else.\n44:     \"\"\"\n45:     return hashlib.sha1(string)\n46: \n47: \n48: class HMACAlgorithm(SigningAlgorithm):\n49:     \"\"\"Provides signature generation using HMACs.\"\"\"\n50: \n51:     #: The digest method to use with the MAC algorithm. This defaults to\n52:     #: SHA1, but can be changed to any other function in the hashlib\n53:     #: module.\n54:     default_digest_method: t.Any = staticmethod(_lazy_sha1)\n55: ",
+  "full": {
+   "action": "read_file",
+   "repo": "pallets/itsdangerous",
+   "metadata": null,
+   "tree": null,
+   "file": {
+    "path": "src/itsdangerous/signer.py",
+    "content": "\n    def get_signature(self, key: bytes, value: bytes) -> bytes:\n        return b\"\"\n\n\ndef _lazy_sha1(string: bytes = b\"\") -> t.Any:\n    \"\"\"Don't access ``hashlib.sha1`` until runtime. FIPS builds may not include\n    SHA-1, in which case the import and use as a default would fail before the\n    developer can configure something else.\n    \"\"\"\n    return hashlib.sha1(string)\n\n\nclass HMACAlgorithm(SigningAlgorithm):\n    \"\"\"Provides signature generation using HMACs.\"\"\"\n\n    #: The digest method to use with the MAC algorithm. This defaults to\n    #: SHA1, but can be changed to any other function in the hashlib\n    #: module.\n    default_digest_method: t.Any = staticmethod(_lazy_sha1)\n",
+    "start_line": 35,
+    "end_line": 55,
+    "total_lines": 266,
+    "truncated": false
+   },
+   "rate_limit": {
+    "limit": 60,
+    "remaining": 46,
+    "resets_in_s": 2311
+   }
+  },
+  "error": null,
+  "duration_ms": 397
+ },
+ {
+  "id": "obs_8",
+  "step_id": "s6",
+  "tool": "github_repo",
+  "args": {
+   "action": "read_file",
+   "repo_url": "https://github.com/pallets/itsdangerous",
+   "path": "src/itsdangerous/timed.py",
+   "start_line": 100,
+   "end_line": 130
+  },
+  "ok": true,
+  "summary": "src/itsdangerous/timed.py lines 100-130 of 228\n100:         # which we shouldn't have come except someone uses a time-based\n101:         # serializer on non-timestamp data, so catch that.\n102:         if sep not in result:\n103:             if sig_error:\n104:                 raise sig_error\n105: \n106:             raise BadTimeSignature(\"timestamp missing\", payload=result)\n107: \n108:         value, ts_bytes = result.rsplit(sep, 1)\n109:         ts_int: int | None = None\n110:         ts_dt: datetime | None = None\n111: \n112:         try:\n113:             ts_int = bytes_to_int(base64_decode(ts_bytes))\n114:         except Exception:\n115:             pass\n116: \n117:         # Signature is *not* okay. Raise a proper error now that we have\n118:         # split the value and the timestamp.\n119:         if sig_error is not None:\n120:             if ts_int is not None:\n121:                 try:\n122:                     ts_dt = self.timestamp_to_datetime(ts_int)\n123:                 except (ValueError, OSError, OverflowError) as exc:\n124:                     # Windows raises OSError\n125:                     # 32-bit raises OverflowError\n126:                     raise BadTimeSignature(\n127:                         \"Malformed timestamp\", payload=value\n128:                     ) from exc\n129: \n130:             raise BadTimeSignature(str(sig_error), payload=value, date_signed=ts_dt)",
+  "full": {
+   "action": "read_file",
+   "repo": "pallets/itsdangerous",
+   "metadata": null,
+   "tree": null,
+   "file": {
+    "path": "src/itsdangerous/timed.py",
+    "content": "        # which we shouldn't have come except someone uses a time-based\n        # serializer on non-timestamp data, so catch that.\n        if sep not in result:\n            if sig_error:\n                raise sig_error\n\n            raise BadTimeSignature(\"timestamp missing\", payload=result)\n\n        value, ts_bytes = result.rsplit(sep, 1)\n        ts_int: int | None = None\n        ts_dt: datetime | None = None\n\n        try:\n            ts_int = bytes_to_int(base64_decode(ts_bytes))\n        except Exception:\n            pass\n\n        # Signature is *not* okay. Raise a proper error now that we have\n        # split the value and the timestamp.\n        if sig_error is not None:\n            if ts_int is not None:\n                try:\n                    ts_dt = self.timestamp_to_datetime(ts_int)\n                except (ValueError, OSError, OverflowError) as exc:\n                    # Windows raises OSError\n                    # 32-bit raises OverflowError\n                    raise BadTimeSignature(\n                        \"Malformed timestamp\", payload=value\n                    ) from exc\n\n            raise BadTimeSignature(str(sig_error), payload=value, date_signed=ts_dt)",
+    "start_line": 100,
+    "end_line": 130,
+    "total_lines": 228,
+    "truncated": false
+   },
+   "rate_limit": {
+    "limit": 60,
+    "remaining": 46,
+    "resets_in_s": 2311
+   }
+  },
+  "error": null,
+  "duration_ms": 51
+ },
+ {
+  "id": "obs_9",
+  "step_id": "s7",
+  "tool": "dependency_check",
+  "args": {
+   "repo_url": "https://github.com/pallets/itsdangerous"
+  },
+  "ok": true,
+  "summary": "pallets/itsdangerous: 15 declared dependencies in pyproject.toml\nPackages looked up on PyPI: 14, skipped: 0\nCounts: unpinned 15, outdated 0, latest_excluded 0, yanked 0, version_not_found 0, not_found_on_pypi 0, external_source 0, lookup_failed 0\nruff (no constraint) [unpinned] latest 0.17.6, pyproject.toml group:dev\ntox (no constraint) [unpinned] latest 4.67.16, pyproject.toml group:dev\ntox-uv (no constraint) [unpinned] latest 1.37.9, pyproject.toml group:dev\npallets-sphinx-themes (no constraint) [unpinned] latest 2.5.0, pyproject.toml group:docs\nsphinx (no constraint) [unpinned] latest 9.2.0, pyproject.toml group:docs\nsphinxcontrib-log-cabinet (no constraint) [unpinned] latest 1.0.1, pyproject.toml group:docs\nsphinx-autobuild (no constraint) [unpinned] latest 2025.8.25, pyproject.toml group:docs-auto\ngha-update (no constraint) [unpinned] latest 0.2.0, pyproject.toml group:gha-update\npre-commit (no constraint) [unpinned] latest 4.7.0, pyproject.toml group:pre-commit\npre-commit-uv (no constraint) [unpinned] latest 4.4.3, pyproject.toml group:pre-commit\nfreezegun (no constraint) [unpinned] latest 1.5.5, pyproject.toml group:tests\npytest (no constraint) [unpinned] latest 9.2.0, pyproject.toml group:tests\nmypy (no constraint) [unpinned] latest 2.4.1, pyproject.toml group:typing\npyright (no constraint) [unpinned] latest 1.1.414, pyproject.toml group:typing\npytest (no constraint) [unpinned] latest 9.2.0, pyproject.toml group:typing",
+  "full": {
+   "repo": "pallets/itsdangerous",
+   "manifests": [
+    "pyproject.toml"
+   ],
+   "unsupported_manifests": [],
+   "dependencies": [
+    {
+     "name": "ruff",
+     "specifier": "",
+     "manifest": "pyproject.toml",
+     "group": "group:dev",
+     "pinned_version": null,
+     "latest_version": "0.17.6",
+     "flags": [
+      "unpinned"
+     ],
+     "note": null
+    },
+    {
+     "name": "tox",
+     "specifier": "",
+     "manifest": "pyproject.toml",
+     "group": "group:dev",
+     "pinned_version": null,
+     "latest_version": "4.67.16",
+     "flags": [
+      "unpinned"
+     ],
+     "note": null
+    },
+    {
+     "name": "tox-uv",
+     "specifier": "",
+     "manifest": "pyproject.toml",
+     "group": "group:dev",
+     "pinned_version": null,
+     "latest_version": "1.37.9",
+     "flags": [
+      "unpinned"
+     ],
+     "note": null
+    },
+    {
+     "name": "pallets-sphinx-themes",
+     "specifier": "",
+     "manifest": "pyproject.toml",
+     "group": "group:docs",
+     "pinned_version": null,
+     "latest_version": "2.5.0",
+     "flags": [
+      "unpinned"
+     ],
+     "note": null
+    },
+    {
+     "name": "sphinx",
+     "specifier": "",
+     "manifest": "pyproject.toml",
+     "group": "group:docs",
+     "pinned_version": null,
+     "latest_version": "9.2.0",
+     "flags": [
+      "unpinned"
+     ],
+     "note": null
+    },
+    {
+     "name": "sphinxcontrib-log-cabinet",
+     "specifier": "",
+     "manifest": "pyproject.toml",
+     "group": "group:docs",
+     "pinned_version": null,
+     "latest_version": "1.0.1",
+     "flags": [
+      "unpinned"
+     ],
+     "note": null
+    },
+    {
+     "name": "sphinx-autobuild",
+     "specifier": "",
+     "manifest": "pyproject.toml",
+     "group": "group:docs-auto",
+     "pinned_version": null,
+     "latest_version": "2025.8.25",
+     "flags": [
+      "unpinned"
+     ],
+     "note": null
+    },
+    {
+     "name": "gha-update",
+     "specifier": "",
+     "manifest": "pyproject.toml",
+     "group": "group:gha-update",
+     "pinned_version": null,
+     "latest_version": "0.2.0",
+     "flags": [
+      "unpinned"
+     ],
+     "note": null
+    },
+    {
+     "name": "pre-commit",
+     "specifier": "",
+     "manifest": "pyproject.toml",
+     "group": "group:pre-commit",
+     "pinned_version": null,
+     "latest_version": "4.7.0",
+     "flags": [
+      "unpinned"
+     ],
+     "note": null
+    },
+    {
+     "name": "pre-commit-uv",
+     "specifier": "",
+     "manifest": "pyproject.toml",
+     "group": "group:pre-commit",
+     "pinned_version": null,
+     "latest_version": "4.4.3",
+     "flags": [
+      "unpinned"
+     ],
+     "note": null
+    },
+    {
+     "name": "freezegun",
+     "specifier": "",
+     "manifest": "pyproject.toml",
+     "group": "group:tests",
+     "pinned_version": null,
+     "latest_version": "1.5.5",
+     "flags": [
+      "unpinned"
+     ],
+     "note": null
+    },
+    {
+     "name": "pytest",
+     "specifier": "",
+     "manifest": "pyproject.toml",
+     "group": "group:tests",
+     "pinned_version": null,
+     "latest_version": "9.2.0",
+     "flags": [
+      "unpinned"
+     ],
+     "note": null
+    },
+    {
+     "name": "mypy",
+     "specifier": "",
+     "manifest": "pyproject.toml",
+     "group": "group:typing",
+     "pinned_version": null,
+     "latest_version": "2.4.1",
+     "flags": [
+      "unpinned"
+     ],
+     "note": null
+    },
+    {
+     "name": "pyright",
+     "specifier": "",
+     "manifest": "pyproject.toml",
+     "group": "group:typing",
+     "pinned_version": null,
+     "latest_version": "1.1.414",
+     "flags": [
+      "unpinned"
+     ],
+     "note": null
+    },
+    {
+     "name": "pytest",
+     "specifier": "",
+     "manifest": "pyproject.toml",
+     "group": "group:typing",
+     "pinned_version": null,
+     "latest_version": "9.2.0",
+     "flags": [
+      "unpinned"
+     ],
+     "note": null
+    }
+   ],
+   "packages_checked": 14,
+   "packages_skipped": 0,
+   "warnings": []
+  },
+  "error": null,
+  "duration_ms": 437
+ },
+ {
+  "id": "obs_10",
+  "step_id": "s8",
+  "tool": "github_repo",
+  "args": {
+   "action": "read_file",
+   "repo_url": "https://github.com/pallets/itsdangerous",
+   "path": "src/itsdangerous/signer.py",
+   "start_line": 35,
+   "end_line": 60
+  },
+  "ok": true,
+  "summary": "src/itsdangerous/signer.py lines 35-60 of 266\n35: \n36:     def get_signature(self, key: bytes, value: bytes) -> bytes:\n37:         return b\"\"\n38: \n39: \n40: def _lazy_sha1(string: bytes = b\"\") -> t.Any:\n41:     \"\"\"Don't access ``hashlib.sha1`` until runtime. FIPS builds may not include\n42:     SHA-1, in which case the import and use as a default would fail before the\n43:     developer can configure something else.\n44:     \"\"\"\n45:     return hashlib.sha1(string)\n46: \n47: \n48: class HMACAlgorithm(SigningAlgorithm):\n49:     \"\"\"Provides signature generation using HMACs.\"\"\"\n50: \n51:     #: The digest method to use with the MAC algorithm. This defaults to\n52:     #: SHA1, but can be changed to any other function in the hashlib\n53:     #: module.\n54:     default_digest_method: t.Any = staticmethod(_lazy_sha1)\n55: \n56:     def __init__(self, digest_method: t.Any = None):\n57:         if digest_method is None:\n58:             digest_method = self.default_digest_method\n59: \n60:         self.digest_method: t.Any = digest_method",
+  "full": {
+   "action": "read_file",
+   "repo": "pallets/itsdangerous",
+   "metadata": null,
+   "tree": null,
+   "file": {
+    "path": "src/itsdangerous/signer.py",
+    "content": "\n    def get_signature(self, key: bytes, value: bytes) -> bytes:\n        return b\"\"\n\n\ndef _lazy_sha1(string: bytes = b\"\") -> t.Any:\n    \"\"\"Don't access ``hashlib.sha1`` until runtime. FIPS builds may not include\n    SHA-1, in which case the import and use as a default would fail before the\n    developer can configure something else.\n    \"\"\"\n    return hashlib.sha1(string)\n\n\nclass HMACAlgorithm(SigningAlgorithm):\n    \"\"\"Provides signature generation using HMACs.\"\"\"\n\n    #: The digest method to use with the MAC algorithm. This defaults to\n    #: SHA1, but can be changed to any other function in the hashlib\n    #: module.\n    default_digest_method: t.Any = staticmethod(_lazy_sha1)\n\n    def __init__(self, digest_method: t.Any = None):\n        if digest_method is None:\n            digest_method = self.default_digest_method\n\n        self.digest_method: t.Any = digest_method",
+    "start_line": 35,
+    "end_line": 60,
+    "total_lines": 266,
+    "truncated": false
+   },
+   "rate_limit": {
+    "limit": 60,
+    "remaining": 46,
+    "resets_in_s": 2311
+   }
+  },
+  "error": null,
+  "duration_ms": 402
+ },
+ {
+  "id": "obs_11",
+  "step_id": "s9",
+  "tool": "github_repo",
+  "args": {
+   "action": "read_file",
+   "repo_url": "https://github.com/pallets/itsdangerous",
+   "path": "src/itsdangerous/timed.py",
+   "start_line": 108,
+   "end_line": 118
+  },
+  "ok": true,
+  "summary": "src/itsdangerous/timed.py lines 108-118 of 228\n108:         value, ts_bytes = result.rsplit(sep, 1)\n109:         ts_int: int | None = None\n110:         ts_dt: datetime | None = None\n111: \n112:         try:\n113:             ts_int = bytes_to_int(base64_decode(ts_bytes))\n114:         except Exception:\n115:             pass\n116: \n117:         # Signature is *not* okay. Raise a proper error now that we have\n118:         # split the value and the timestamp.",
+  "full": {
+   "action": "read_file",
+   "repo": "pallets/itsdangerous",
+   "metadata": null,
+   "tree": null,
+   "file": {
+    "path": "src/itsdangerous/timed.py",
+    "content": "        value, ts_bytes = result.rsplit(sep, 1)\n        ts_int: int | None = None\n        ts_dt: datetime | None = None\n\n        try:\n            ts_int = bytes_to_int(base64_decode(ts_bytes))\n        except Exception:\n            pass\n\n        # Signature is *not* okay. Raise a proper error now that we have\n        # split the value and the timestamp.",
+    "start_line": 108,
+    "end_line": 118,
+    "total_lines": 228,
+    "truncated": false
+   },
+   "rate_limit": {
+    "limit": 60,
+    "remaining": 46,
+    "resets_in_s": 2311
+   }
+  },
+  "error": null,
+  "duration_ms": 636
+ }
+]

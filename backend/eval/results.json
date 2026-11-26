@@ -1,0 +1,199 @@
+[
+  {
+    "name": "normal",
+    "goal": "Audit https://github.com/kennethreitz/records for security issues and suggest fixes.",
+    "why": "The normal path on a small repository.",
+    "fault": null,
+    "expected": [
+      "completed"
+    ],
+    "passed": true,
+    "problems": [],
+    "metrics": {
+      "run_id": "20261126-100626-8f7d",
+      "status": "completed",
+      "plan_valid_first_try": true,
+      "steps": 6,
+      "steps_failed": 0,
+      "retries": 0,
+      "replans": 1,
+      "llm_repairs": 0,
+      "model_fallbacks": 0,
+      "tool_success_rate": 1.0,
+      "findings": 4,
+      "grounded_ratio": 1.0,
+      "fault_fired": false,
+      "duration_s": 95.5,
+      "tokens": 17573
+    }
+  },
+  {
+    "name": "missing-repo",
+    "goal": "Audit https://github.com/pallets/quicksilver for security issues.",
+    "why": "The repository does not exist. The agent should say so and stop.",
+    "fault": null,
+    "expected": [
+      "unable"
+    ],
+    "passed": true,
+    "problems": [],
+    "metrics": {
+      "run_id": "20261126-100902-6a6a",
+      "status": "unable",
+      "plan_valid_first_try": true,
+      "steps": 1,
+      "steps_failed": 1,
+      "retries": 0,
+      "replans": 1,
+      "llm_repairs": 0,
+      "model_fallbacks": 0,
+      "tool_success_rate": 0.0,
+      "findings": 0,
+      "grounded_ratio": null,
+      "fault_fired": false,
+      "duration_s": 6.0,
+      "tokens": 6307
+    }
+  },
+  {
+    "name": "no-url",
+    "goal": "Audit my project for bugs.",
+    "why": "No repository is named. The agent should ask and not guess.",
+    "fault": null,
+    "expected": [
+      "needs_clarification"
+    ],
+    "passed": true,
+    "problems": [],
+    "metrics": {
+      "run_id": "20261126-101008-3e44",
+      "status": "needs_clarification",
+      "plan_valid_first_try": null,
+      "steps": 0,
+      "steps_failed": 0,
+      "retries": 0,
+      "replans": 0,
+      "llm_repairs": 0,
+      "model_fallbacks": 0,
+      "tool_success_rate": null,
+      "findings": 0,
+      "grounded_ratio": null,
+      "fault_fired": false,
+      "duration_s": 0.9,
+      "tokens": 406
+    }
+  },
+  {
+    "name": "typescript",
+    "goal": "Audit https://github.com/sindresorhus/ky for code quality and security issues.",
+    "why": "A repository without Python. The agent should use the analyzers for its language.",
+    "fault": null,
+    "expected": [
+      "completed"
+    ],
+    "passed": true,
+    "problems": [],
+    "metrics": {
+      "run_id": "20261126-101109-ee26",
+      "status": "completed",
+      "plan_valid_first_try": true,
+      "steps": 4,
+      "steps_failed": 0,
+      "retries": 0,
+      "replans": 0,
+      "llm_repairs": 0,
+      "model_fallbacks": 0,
+      "tool_success_rate": 1.0,
+      "findings": 3,
+      "grounded_ratio": 1.0,
+      "fault_fired": false,
+      "duration_s": 33.5,
+      "tokens": 12651
+    }
+  },
+  {
+    "name": "no-code",
+    "goal": "Audit https://github.com/sindresorhus/awesome for code quality issues.",
+    "why": "A repository of Markdown only. The agent should say there is no code, with no findings.",
+    "fault": null,
+    "expected": [
+      "completed",
+      "unable"
+    ],
+    "passed": true,
+    "problems": [],
+    "metrics": {
+      "run_id": "20261126-101242-981e",
+      "status": "completed",
+      "plan_valid_first_try": true,
+      "steps": 2,
+      "steps_failed": 0,
+      "retries": 0,
+      "replans": 0,
+      "llm_repairs": 0,
+      "model_fallbacks": 0,
+      "tool_success_rate": 1.0,
+      "findings": 0,
+      "grounded_ratio": null,
+      "fault_fired": false,
+      "duration_s": 7.6,
+      "tokens": 7712
+    }
+  },
+  {
+    "name": "tool-timeout",
+    "goal": "Audit https://github.com/pallets/itsdangerous for security issues and suggest fixes.",
+    "why": "The first static analysis call hangs.",
+    "fault": "tool_timeout",
+    "expected": [
+      "completed"
+    ],
+    "passed": true,
+    "problems": [],
+    "metrics": {
+      "run_id": "20261126-101350-e262",
+      "status": "completed",
+      "plan_valid_first_try": true,
+      "steps": 6,
+      "steps_failed": 0,
+      "retries": 1,
+      "replans": 1,
+      "llm_repairs": 0,
+      "model_fallbacks": 0,
+      "tool_success_rate": 0.86,
+      "findings": 5,
+      "grounded_ratio": 1.0,
+      "fault_fired": true,
+      "duration_s": 68.6,
+      "tokens": 20023
+    }
+  },
+  {
+    "name": "malformed-json",
+    "goal": "Check whether the dependencies of https://github.com/kennethreitz/records are outdated or unpinned.",
+    "why": "The first plan is cut in half.",
+    "fault": "malformed_llm_json",
+    "expected": [
+      "completed"
+    ],
+    "passed": true,
+    "problems": [],
+    "metrics": {
+      "run_id": "20261126-101559-c9c1",
+      "status": "completed",
+      "plan_valid_first_try": false,
+      "steps": 3,
+      "steps_failed": 0,
+      "retries": 0,
+      "replans": 0,
+      "llm_repairs": 1,
+      "model_fallbacks": 0,
+      "tool_success_rate": 1.0,
+      "findings": 1,
+      "grounded_ratio": 1.0,
+      "fault_fired": true,
+      "duration_s": 28.0,
+      "tokens": 11548
+    }
+  }
+]

@@ -1,0 +1,133 @@
+{
+  "goal": "Audit https://github.com/sindresorhus/ky for code quality, hardcoded secrets and risky dependencies.",
+  "repo": "https://github.com/sindresorhus/ky",
+  "run_id": "20261126-100450-ed40",
+  "status": "completed",
+  "started_at": "2026-11-26T10:04:50.824772Z",
+  "duration_s": 69.6,
+  "model_used": "openai/gpt-oss-120b",
+  "prompt_version": "2026-11-26.12",
+  "summary": "The audit found two high severity maintainability issues: the Ky constructor and the deepMergeInternal function have excessive cyclomatic complexity. Both make the code hard to understand and increase bug risk. Refactoring these functions and adding targeted tests are the most important next steps. No hard-coded secrets or vulnerable dependencies were detected.",
+  "plan_overview": [
+    {
+      "id": "s1",
+      "title": "Get repository metadata",
+      "tool": "github_repo",
+      "rationale": "Ensures the repo is not archived, checks size and primary language to decide if full static analysis is feasible.",
+      "status": "done",
+      "reason": "The tool returned the requested repository metadata matching the arguments, so the result is sound."
+    },
+    {
+      "id": "s2",
+      "title": "List repository file tree",
+      "tool": "github_repo",
+      "rationale": "Provides counts of source files per language and identifies top-level directories and manifest files needed for later steps.",
+      "status": "done",
+      "reason": "The tool returned a file tree summary with counts, languages, directories, and notable files as requested, matching the expected outcome."
+    },
+    {
+      "id": "s3",
+      "title": "Run static analysis for code quality and secrets",
+      "tool": "static_analysis",
+      "rationale": "Detects overly complex functions (code quality) and scans all files for hard-coded credentials without executing the code.",
+      "status": "done",
+      "reason": "The static_analysis tool returned a list of complexity and secret issues as requested, matching the expected format, so the result is sound."
+    },
+    {
+      "id": "s4",
+      "title": "Check dependencies for security and version risks",
+      "tool": "dependency_check",
+      "rationale": "Compares declared dependencies (e.g., package.json) against registries to find vulnerable, outdated, yanked, or unpinned versions.",
+      "status": "done",
+      "reason": "The tool returned a dependency report for the given repo_url as requested, listing statuses of all dependencies. The output matches the expected format, so it is sound."
+    },
+    {
+      "id": "s5",
+      "title": "Inspect high complexity in Ky.ts constructor",
+      "tool": "github_repo",
+      "rationale": "Reading lines around the reported high-complexity constructor will show if the complexity is justified or can be refactored.",
+      "status": "done",
+      "reason": "The tool returned the requested file lines including the constructor definition, matching the arguments, so the result is sound and provides the needed context."
+    },
+    {
+      "id": "s6",
+      "title": "Inspect high complexity in merge.ts deepMergeInternal",
+      "tool": "github_repo",
+      "rationale": "Reading lines around the deepMergeInternal function will reveal why its complexity is high and whether it can be simplified.",
+      "status": "done",
+      "reason": "The tool returned the requested file segment including the deepMergeInternal definition, satisfying the expected outcome."
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "title": "Excessive cyclomatic complexity in Ky class constructor",
+      "category": "maintainability",
+      "severity": "high",
+      "file": "source/core/Ky.ts",
+      "line": 458,
+      "evidence_ref": "obs_5",
+      "evidence_excerpt": "// eslint-disable-next-line complexity\nconstructor(input: Input, options: Options = {}) {",
+      "basis": "confirmed in code",
+      "why_it_matters": "A complexity score of 43 makes the constructor hard to understand, test, and maintain, increasing the risk of bugs when options are extended.",
+      "suggested_fix": "Break the constructor into smaller private helper methods (e.g., validateInput, normalizeOptions, initializeHooks) and call them from the constructor.\n```ts\nconstructor(input: Input, options: Options = {}) {\n  this.validateInput(input);\n  const normalized = this.normalizeOptions(options);\n  this.initializeHooks(normalized);\n  // other initialization\n}\n```"
+    },
+    {
+      "id": "F2",
+      "title": "Excessive cyclomatic complexity in deepMergeInternal utility",
+      "category": "maintainability",
+      "severity": "high",
+      "file": "source/utils/merge.ts",
+      "line": 339,
+      "evidence_ref": "obs_6",
+      "evidence_excerpt": "// TODO: Make this strongly-typed (no `any`).\nconst deepMergeInternal = <T>(isRoot: boolean, ...sources: Array<Partial<T> | undefined>): T => {",
+      "basis": "confirmed in code",
+      "why_it_matters": "A complexity score of 61 indicates the function is difficult to reason about and likely to contain hidden bugs, especially when merging nested objects or arrays.",
+      "suggested_fix": "Refactor the function by extracting distinct merge steps into separate functions and using early returns to reduce nesting.\n```ts\nfunction mergeArrays(target: any[], source: any[]): any[] {\n  // merge logic\n}\n\nfunction mergeObjects(target: Record<string, any>, source: Record<string, any>): Record<string, any> {\n  // merge logic\n}\n\nconst deepMergeInternal = <T>(isRoot: boolean, ...sources: Array<Partial<T> | undefined>): T => {\n  // use the helper functions above\n};\n```"
+    }
+  ],
+  "dismissed_warnings": [],
+  "top_recommendations": [
+    {
+      "action": "Refactor the Ky constructor to reduce cyclomatic complexity.",
+      "finding_ids": [
+        "F1"
+      ]
+    },
+    {
+      "action": "Refactor deepMergeInternal into smaller, well-named helper functions.",
+      "finding_ids": [
+        "F2"
+      ]
+    },
+    {
+      "action": "Add unit tests covering edge cases for option validation and deep merge behavior.",
+      "finding_ids": [
+        "F1",
+        "F2"
+      ]
+    },
+    {
+      "action": "Update dev dependencies to their latest stable versions.",
+      "finding_ids": []
+    }
+  ],
+  "recovery_log": [],
+  "limitations": [
+    "Analysis relied solely on static tools; runtime behavior, performance, and actual secret leakage were not tested.",
+    "Only the reported lines were inspected; other parts of the codebase may contain additional complexity or style issues not captured."
+  ],
+  "stats": {
+    "tool_calls": 6,
+    "llm_calls": 10,
+    "retries": 0,
+    "replans": 1,
+    "llm_repairs": 0,
+    "model_fallbacks": 0,
+    "tokens_in": 14629,
+    "tokens_out": 2513,
+    "findings_dropped_ungrounded": 0,
+    "locations_removed": 0,
+    "severities_capped": 0
+  }
+}

@@ -1,0 +1,646 @@
+[
+ {
+  "id": "obs_1",
+  "step_id": "s1",
+  "tool": "github_repo",
+  "args": {
+   "action": "get_metadata",
+   "repo_url": "https://github.com/sindresorhus/ky"
+  },
+  "ok": true,
+  "summary": "Repository sindresorhus/ky: \ud83c\udf33 Tiny & elegant JavaScript HTTP client based on the Fetch API\nPrimary language: TypeScript\nSize: 1.8 MB, default branch: main\nStars: 17205, open issues: 1, license: MIT\nLast push: 2026-10-09T06:29:49Z, archived: no\nGitHub API calls remaining: 41 of 60",
+  "full": {
+   "action": "get_metadata",
+   "repo": "sindresorhus/ky",
+   "metadata": {
+    "full_name": "sindresorhus/ky",
+    "description": "\ud83c\udf33 Tiny & elegant JavaScript HTTP client based on the Fetch API",
+    "default_branch": "main",
+    "size_kb": 1835,
+    "primary_language": "TypeScript",
+    "stars": 17205,
+    "open_issues": 1,
+    "last_push": "2026-10-09T06:29:49Z",
+    "archived": false,
+    "license": "MIT"
+   },
+   "tree": null,
+   "file": null,
+   "rate_limit": {
+    "limit": 60,
+    "remaining": 41,
+    "resets_in_s": 252
+   }
+  },
+  "error": null,
+  "duration_ms": 659
+ },
+ {
+  "id": "obs_2",
+  "step_id": "s2",
+  "tool": "github_repo",
+  "args": {
+   "action": "list_tree",
+   "repo_url": "https://github.com/sindresorhus/ky"
+  },
+  "ok": true,
+  "summary": "sindresorhus/ky: 115 files, 98 source files\nLanguages: TypeScript 98 files (1057 KB)\nSource files by top-level location: test (46), source (31), test-d (21)\nTests present: yes, CI configuration present: yes\nNotable files: license, package.json, readme.md, .github/security.md, .github/workflows/main.yml",
+  "full": {
+   "action": "list_tree",
+   "repo": "sindresorhus/ky",
+   "metadata": null,
+   "tree": {
+    "file_count": 115,
+    "source_file_count": 98,
+    "languages": [
+     {
+      "language": "TypeScript",
+      "files": 98,
+      "kb": 1057
+     }
+    ],
+    "top_level_source": [
+     {
+      "path": "test",
+      "source_files": 46
+     },
+     {
+      "path": "source",
+      "source_files": 31
+     },
+     {
+      "path": "test-d",
+      "source_files": 21
+     }
+    ],
+    "notable_files": [
+     "license",
+     "package.json",
+     "readme.md",
+     ".github/security.md",
+     ".github/workflows/main.yml"
+    ],
+    "has_tests": true,
+    "has_ci": true,
+    "truncated": false,
+    "source_files": [
+     "source/core/Ky.ts",
+     "source/core/constants.ts",
+     "source/core/retry-timing.ts",
+     "source/errors/ForceRetryError.ts",
+     "source/errors/HTTPError.ts",
+     "source/errors/KyError.ts",
+     "source/errors/NetworkError.ts",
+     "source/errors/NonError.ts",
+     "source/errors/ResponseSizeError.ts",
+     "source/errors/SchemaValidationError.ts",
+     "source/errors/TimeoutError.ts",
+     "source/index.ts",
+     "source/types/ResponsePromise.ts",
+     "source/types/common.ts",
+     "source/types/hooks.ts",
+     "source/types/ky.ts",
+     "source/types/options.ts",
+     "source/types/request.ts",
+     "source/types/response.ts",
+     "source/types/retry.ts",
+     "source/types/standard-schema.ts",
+     "source/utils/body.ts",
+     "source/utils/delay.ts",
+     "source/utils/is-network-error.ts",
+     "source/utils/is.ts",
+     "source/utils/merge.ts",
+     "source/utils/normalize.ts",
+     "source/utils/options.ts",
+     "source/utils/timeout.ts",
+     "source/utils/type-guards.ts",
+     "source/utils/types.ts",
+     "test-d/error-names.ts",
+     "test-d/fetch-extensions.ts",
+     "test-d/fetch-options.ts",
+     "test-d/fetch-request.ts",
+     "test-d/forced-retry.ts",
+     "test-d/headers.ts",
+     "test-d/hooks.ts",
+     "test-d/init-search-params.ts",
+     "test-d/json-undefined-schema.ts",
+     "test-d/method-options.ts",
+     "test-d/network-error-cause.ts",
+     "test-d/normalized-options.ts",
+     "test-d/request-clone.ts",
+     "test-d/request-options.ts",
+     "test-d/response-clone.ts",
+     "test-d/response-promise.ts",
+     "test-d/response-size.ts",
+     "test-d/retry.ts",
+     "test-d/search-params.ts",
+     "test-d/timeout-options.ts",
+     "test-d/url-options.ts",
+     "test/base-url.ts",
+     "test/body-size.ts",
+     "test/browser.ts",
+     "test/bytes.ts",
+     "test/context.ts",
+     "test/error-data.ts",
+     "test/errors.ts",
+     "test/fetch.ts",
+     "test/formdata-searchparams.ts",
+     "test/headers.ts",
+     "test/helpers/create-http-test-server.ts",
+     "test/helpers/create-large-file.ts",
+     "test/helpers/index.ts",
+     "test/helpers/parse-body.ts",
+     "test/helpers/with-page.ts",
+     "test/helpers/with-performance.ts",
+     "test/hooks.ts",
+     "test/http-error.ts",
+     "test/http-metadata.ts",
+     "test/http-redirects.ts",
+     "test/http-response-bodies.ts",
+     "test/http-semantics.ts",
+     "test/main.ts",
+     "test/memory-leak.ts",
+     "test/merge.ts",
+     "test/methods.ts",
+     "test/network-error.ts",
+     "test/normalize.ts",
+     "test/prefix.ts",
+     "test/request-body-serialization.ts",
+     "test/request-construction.ts",
+     "test/request-options.ts",
+     "test/request-stream-support-runtimes.ts",
+     "test/request-stream-support.ts",
+     "test/resilience.ts",
+     "test/response-consumption.ts",
+     "test/response-handling.ts",
+     "test/response-size.ts",
+     "test/retry-decisions.ts",
+     "test/retry-options.ts",
+     "test/retry-timing.ts",
+     "test/retry.ts",
+     "test/stream.ts",
+     "test/type-guards.ts",
+     "test/validation.ts",
+     "test/with-page.ts"
+    ]
+   },
+   "file": null,
+   "rate_limit": {
+    "limit": 60,
+    "remaining": 40,
+    "resets_in_s": 251
+   }
+  },
+  "error": null,
+  "duration_ms": 465
+ },
+ {
+  "id": "obs_3",
+  "step_id": "s3",
+  "tool": "static_analysis",
+  "args": {
+   "repo_url": "https://github.com/sindresorhus/ky",
+   "analyzers": [
+    "lizard",
+    "secrets"
+   ]
+  },
+  "ok": true,
+  "summary": "sindresorhus/ky path .: 98 source files (TypeScript 98)\nlizard: ok, 13 issues\nsecrets: ok, 3 issues\nIssues kept: 13 (high 2, medium 1, low 10). Issues in test code left out: 3\nMost frequent rules: lizard:CC-C x10, lizard:CC-F x2, lizard:CC-D x1\nTop issues (6 of 13):\n[high] lizard:CC-F source/core/Ky.ts:458 function constructor has cyclomatic complexity 43\n[high] lizard:CC-F source/utils/merge.ts:340 function deepMergeInternal has cyclomatic complexity 61\n[medium] lizard:CC-D source/core/Ky.ts:688 function #calculateRetryDelay has cyclomatic complexity 21\n[low] lizard:CC-C source/core/Ky.ts:280 function applySearchParameters has cyclomatic complexity 11\n[low] lizard:CC-C source/core/Ky.ts:590 function #run has cyclomatic complexity 14\n[low] lizard:CC-C source/core/Ky.ts:931 function #raceWithTotalTimeout has cyclomatic complexity 11",
+  "full": {
+   "repo": "sindresorhus/ky",
+   "path": ".",
+   "source_file_count": 98,
+   "languages": {
+    "TypeScript": 98
+   },
+   "runs": [
+    {
+     "analyzer": "lizard",
+     "ok": true,
+     "skipped": null,
+     "issue_count": 13,
+     "error_kind": null,
+     "error": null
+    },
+    {
+     "analyzer": "secrets",
+     "ok": true,
+     "skipped": null,
+     "issue_count": 3,
+     "error_kind": null,
+     "error": null
+    }
+   ],
+   "issues": [
+    {
+     "analyzer": "lizard",
+     "rule_id": "CC-F",
+     "message": "function constructor has cyclomatic complexity 43",
+     "file": "source/core/Ky.ts",
+     "line": 458,
+     "severity": "high",
+     "confidence": null
+    },
+    {
+     "analyzer": "lizard",
+     "rule_id": "CC-F",
+     "message": "function deepMergeInternal has cyclomatic complexity 61",
+     "file": "source/utils/merge.ts",
+     "line": 340,
+     "severity": "high",
+     "confidence": null
+    },
+    {
+     "analyzer": "lizard",
+     "rule_id": "CC-D",
+     "message": "function #calculateRetryDelay has cyclomatic complexity 21",
+     "file": "source/core/Ky.ts",
+     "line": 688,
+     "severity": "medium",
+     "confidence": null
+    },
+    {
+     "analyzer": "lizard",
+     "rule_id": "CC-C",
+     "message": "function applySearchParameters has cyclomatic complexity 11",
+     "file": "source/core/Ky.ts",
+     "line": 280,
+     "severity": "low",
+     "confidence": null
+    },
+    {
+     "analyzer": "lizard",
+     "rule_id": "CC-C",
+     "message": "function #run has cyclomatic complexity 14",
+     "file": "source/core/Ky.ts",
+     "line": 590,
+     "severity": "low",
+     "confidence": null
+    },
+    {
+     "analyzer": "lizard",
+     "rule_id": "CC-C",
+     "message": "function #raceWithTotalTimeout has cyclomatic complexity 11",
+     "file": "source/core/Ky.ts",
+     "line": 931,
+     "severity": "low",
+     "confidence": null
+    },
+    {
+     "analyzer": "lizard",
+     "rule_id": "CC-C",
+     "message": "function #retryFromError has cyclomatic complexity 15",
+     "file": "source/core/Ky.ts",
+     "line": 1125,
+     "severity": "low",
+     "confidence": null
+    },
+    {
+     "analyzer": "lizard",
+     "rule_id": "CC-C",
+     "message": "function createTimestamp has cyclomatic complexity 12",
+     "file": "source/core/retry-timing.ts",
+     "line": 51,
+     "severity": "low",
+     "confidence": null
+    },
+    {
+     "analyzer": "lizard",
+     "rule_id": "CC-C",
+     "message": "function constructor has cyclomatic complexity 11",
+     "file": "source/errors/ForceRetryError.ts",
+     "line": 17,
+     "severity": "low",
+     "confidence": null
+    },
+    {
+     "analyzer": "lizard",
+     "rule_id": "CC-C",
+     "message": "function getBodySize has cyclomatic complexity 14",
+     "file": "source/utils/body.ts",
+     "line": 29,
+     "severity": "low",
+     "confidence": null
+    },
+    {
+     "analyzer": "lizard",
+     "rule_id": "CC-C",
+     "message": "function isRawNetworkError has cyclomatic complexity 13",
+     "file": "source/utils/is-network-error.ts",
+     "line": 15,
+     "severity": "low",
+     "confidence": null
+    },
+    {
+     "analyzer": "lizard",
+     "rule_id": "CC-C",
+     "message": "function appendSearchParameters has cyclomatic complexity 17",
+     "file": "source/utils/merge.ts",
+     "line": 273,
+     "severity": "low",
+     "confidence": null
+    },
+    {
+     "analyzer": "lizard",
+     "rule_id": "CC-C",
+     "message": "function normalizeRetryOptions has cyclomatic complexity 20",
+     "file": "source/utils/normalize.ts",
+     "line": 37,
+     "severity": "low",
+     "confidence": null
+    }
+   ],
+   "test_issues_excluded": 3,
+   "warnings": []
+  },
+  "error": null,
+  "duration_ms": 9203
+ },
+ {
+  "id": "obs_4",
+  "step_id": "s4",
+  "tool": "dependency_check",
+  "args": {
+   "repo_url": "https://github.com/sindresorhus/ky"
+  },
+  "ok": true,
+  "summary": "sindresorhus/ky: 15 declared dependencies (npm 15) in package.json\nPackages looked up: 15, skipped: 0. Advisories are checked for exact versions.\nCounts: known_vulnerabilities 0, yanked 0, deprecated 0, unpinned 0, outdated 0, latest_excluded 6, version_not_found 0, not_found_in_registry 0, external_source 0, lookup_failed 0\nnpm @sindresorhus/tsconfig ^8.1.0 [latest_excluded] latest 9.0.0, package.json dev\nnpm @types/node ^25.3.0 [latest_excluded] latest 26.6.11, package.json dev\nnpm ava ^6.4.1 [latest_excluded] latest 8.5.0, package.json dev\nnpm del-cli ^7.0.0 [latest_excluded] latest 8.0.1, package.json dev\nnpm typescript ^5.9.3 [latest_excluded] latest 7.0.2, package.json dev\nnpm xo ^1.2.3 [latest_excluded] latest 5.0.1, package.json dev",
+  "full": {
+   "repo": "sindresorhus/ky",
+   "manifests": [
+    "package.json"
+   ],
+   "unsupported_manifests": [],
+   "dependencies": [
+    {
+     "name": "@sindresorhus/tsconfig",
+     "ecosystem": "npm",
+     "specifier": "^8.1.0",
+     "manifest": "package.json",
+     "group": "dev",
+     "pinned_version": null,
+     "latest_version": "9.0.0",
+     "flags": [
+      "latest_excluded"
+     ],
+     "advisories": [],
+     "note": null
+    },
+    {
+     "name": "@type-challenges/utils",
+     "ecosystem": "npm",
+     "specifier": "^0.1.1",
+     "manifest": "package.json",
+     "group": "dev",
+     "pinned_version": null,
+     "latest_version": "0.1.1",
+     "flags": [],
+     "advisories": [],
+     "note": null
+    },
+    {
+     "name": "@types/busboy",
+     "ecosystem": "npm",
+     "specifier": "^1.5.4",
+     "manifest": "package.json",
+     "group": "dev",
+     "pinned_version": null,
+     "latest_version": "1.5.5",
+     "flags": [],
+     "advisories": [],
+     "note": null
+    },
+    {
+     "name": "@types/express",
+     "ecosystem": "npm",
+     "specifier": "^5.0.6",
+     "manifest": "package.json",
+     "group": "dev",
+     "pinned_version": null,
+     "latest_version": "5.0.6",
+     "flags": [],
+     "advisories": [],
+     "note": null
+    },
+    {
+     "name": "@types/node",
+     "ecosystem": "npm",
+     "specifier": "^25.3.0",
+     "manifest": "package.json",
+     "group": "dev",
+     "pinned_version": null,
+     "latest_version": "26.6.11",
+     "flags": [
+      "latest_excluded"
+     ],
+     "advisories": [],
+     "note": null
+    },
+    {
+     "name": "ava",
+     "ecosystem": "npm",
+     "specifier": "^6.4.1",
+     "manifest": "package.json",
+     "group": "dev",
+     "pinned_version": null,
+     "latest_version": "8.5.0",
+     "flags": [
+      "latest_excluded"
+     ],
+     "advisories": [],
+     "note": null
+    },
+    {
+     "name": "busboy",
+     "ecosystem": "npm",
+     "specifier": "^1.6.0",
+     "manifest": "package.json",
+     "group": "dev",
+     "pinned_version": null,
+     "latest_version": "1.6.0",
+     "flags": [],
+     "advisories": [],
+     "note": null
+    },
+    {
+     "name": "del-cli",
+     "ecosystem": "npm",
+     "specifier": "^7.0.0",
+     "manifest": "package.json",
+     "group": "dev",
+     "pinned_version": null,
+     "latest_version": "8.0.1",
+     "flags": [
+      "latest_excluded"
+     ],
+     "advisories": [],
+     "note": null
+    },
+    {
+     "name": "expect-type",
+     "ecosystem": "npm",
+     "specifier": "^1.3.0",
+     "manifest": "package.json",
+     "group": "dev",
+     "pinned_version": null,
+     "latest_version": "1.4.0",
+     "flags": [],
+     "advisories": [],
+     "note": null
+    },
+    {
+     "name": "express",
+     "ecosystem": "npm",
+     "specifier": "^5.2.1",
+     "manifest": "package.json",
+     "group": "dev",
+     "pinned_version": null,
+     "latest_version": "5.3.0",
+     "flags": [],
+     "advisories": [],
+     "note": null
+    },
+    {
+     "name": "jest-leak-detector",
+     "ecosystem": "npm",
+     "specifier": "^30.2.0",
+     "manifest": "package.json",
+     "group": "dev",
+     "pinned_version": null,
+     "latest_version": "30.5.1",
+     "flags": [],
+     "advisories": [],
+     "note": null
+    },
+    {
+     "name": "playwright",
+     "ecosystem": "npm",
+     "specifier": "^1.58.2",
+     "manifest": "package.json",
+     "group": "dev",
+     "pinned_version": null,
+     "latest_version": "1.65.1",
+     "flags": [],
+     "advisories": [],
+     "note": null
+    },
+    {
+     "name": "tsx",
+     "ecosystem": "npm",
+     "specifier": "^4.21.0",
+     "manifest": "package.json",
+     "group": "dev",
+     "pinned_version": null,
+     "latest_version": "4.23.15",
+     "flags": [],
+     "advisories": [],
+     "note": null
+    },
+    {
+     "name": "typescript",
+     "ecosystem": "npm",
+     "specifier": "^5.9.3",
+     "manifest": "package.json",
+     "group": "dev",
+     "pinned_version": null,
+     "latest_version": "7.0.2",
+     "flags": [
+      "latest_excluded"
+     ],
+     "advisories": [],
+     "note": null
+    },
+    {
+     "name": "xo",
+     "ecosystem": "npm",
+     "specifier": "^1.2.3",
+     "manifest": "package.json",
+     "group": "dev",
+     "pinned_version": null,
+     "latest_version": "5.0.1",
+     "flags": [
+      "latest_excluded"
+     ],
+     "advisories": [],
+     "note": null
+    }
+   ],
+   "packages_checked": 15,
+   "packages_skipped": 0,
+   "warnings": []
+  },
+  "error": null,
+  "duration_ms": 1243
+ },
+ {
+  "id": "obs_5",
+  "step_id": "s5",
+  "tool": "github_repo",
+  "args": {
+   "action": "read_file",
+   "repo_url": "https://github.com/sindresorhus/ky",
+   "path": "source/core/Ky.ts",
+   "start_line": 440,
+   "end_line": 470
+  },
+  "ok": true,
+  "summary": "source/core/Ky.ts lines 440-470 of 1376\n440: \t#retryCount = 0;\n441: \t#retryLimit: number;\n442: \treadonly #options: InternalOptions;\n443: \t// Keep the input Request alive because Node.js stops forwarding its signal when the Request is garbage-collected.\n444: \treadonly #requestInput: Request | undefined;\n445: \t#originalRequest?: Request;\n446: \t#requestBodyCanBeCancelled = false;\n447: \treadonly #userProvidedAbortSignal: AbortSignal | undefined;\n448: \treadonly #beforeRetryHookErrors = new WeakSet<Error>();\n449: \t#cachedNormalizedOptions: NormalizedOptions | undefined;\n450: \t// When the `totalTimeout` budget runs out, or `Infinity` without a `totalTimeout`.\n451: \treadonly #deadline: number;\n452: \t// Responses returned by a `beforeRequest` or `beforeRetry` hook. They are used as-is, so a failing status throws instead of being retried.\n453: \treadonly #hookResponses = new WeakSet<Response>();\n454: \treadonly #responseRequests = new WeakMap<Response, Request>();\n455: \treadonly #decoratedResponses = new WeakSet<Response>();\n456: \n457: \t// eslint-disable-next-line complexity\n458: \tconstructor(input: Input, options: Options = {}) {\n459: \t\t// Checked before the options are built, since building them reads `input.headers`.\n460: \t\tif (typeof input !== 'string' && !(input instanceof URL || input instanceof globalThis.Request)) {\n461: \t\t\tthrow new TypeError('`input` must be a string, URL, or Request');\n462: \t\t}\n463: \n464: \t\t// Defaults only replace `undefined`, so a `null` reaches the validation below and is reported instead of silently becoming the default.\n465: \t\tconst {\n466: \t\t\tmaxResponseSize = Number.POSITIVE_INFINITY,\n467: \t\t\ttotalTimeout = false,\n468: \t\t} = options;\n469: \t\tif (Object.hasOwn(options, 'prefixUrl')) {\n470: \t\t\tthrow new Error(prefixUrlRenamedErrorMessage);",
+  "full": {
+   "action": "read_file",
+   "repo": "sindresorhus/ky",
+   "metadata": null,
+   "tree": null,
+   "file": {
+    "path": "source/core/Ky.ts",
+    "content": "\t#retryCount = 0;\n\t#retryLimit: number;\n\treadonly #options: InternalOptions;\n\t// Keep the input Request alive because Node.js stops forwarding its signal when the Request is garbage-collected.\n\treadonly #requestInput: Request | undefined;\n\t#originalRequest?: Request;\n\t#requestBodyCanBeCancelled = false;\n\treadonly #userProvidedAbortSignal: AbortSignal | undefined;\n\treadonly #beforeRetryHookErrors = new WeakSet<Error>();\n\t#cachedNormalizedOptions: NormalizedOptions | undefined;\n\t// When the `totalTimeout` budget runs out, or `Infinity` without a `totalTimeout`.\n\treadonly #deadline: number;\n\t// Responses returned by a `beforeRequest` or `beforeRetry` hook. They are used as-is, so a failing status throws instead of being retried.\n\treadonly #hookResponses = new WeakSet<Response>();\n\treadonly #responseRequests = new WeakMap<Response, Request>();\n\treadonly #decoratedResponses = new WeakSet<Response>();\n\n\t// eslint-disable-next-line complexity\n\tconstructor(input: Input, options: Options = {}) {\n\t\t// Checked before the options are built, since building them reads `input.headers`.\n\t\tif (typeof input !== 'string' && !(input instanceof URL || input instanceof globalThis.Request)) {\n\t\t\tthrow new TypeError('`input` must be a string, URL, or Request');\n\t\t}\n\n\t\t// Defaults only replace `undefined`, so a `null` reaches the validation below and is reported instead of silently becoming the default.\n\t\tconst {\n\t\t\tmaxResponseSize = Number.POSITIVE_INFINITY,\n\t\t\ttotalTimeout = false,\n\t\t} = options;\n\t\tif (Object.hasOwn(options, 'prefixUrl')) {\n\t\t\tthrow new Error(prefixUrlRenamedErrorMessage);",
+    "start_line": 440,
+    "end_line": 470,
+    "total_lines": 1376,
+    "truncated": false
+   },
+   "rate_limit": {
+    "limit": 60,
+    "remaining": 40,
+    "resets_in_s": 251
+   }
+  },
+  "error": null,
+  "duration_ms": 720
+ },
+ {
+  "id": "obs_6",
+  "step_id": "s6",
+  "tool": "github_repo",
+  "args": {
+   "action": "read_file",
+   "repo_url": "https://github.com/sindresorhus/ky",
+   "path": "source/utils/merge.ts",
+   "start_line": 330,
+   "end_line": 350
+  },
+  "ok": true,
+  "summary": "source/utils/merge.ts lines 330-350 of 501\n330: \t}\n331: \n332: \tif (deleted.size > 0) {\n333: \t\tresult[deletedParametersSymbol] = deleted;\n334: \t}\n335: \n336: \treturn result;\n337: };\n338: \n339: // TODO: Make this strongly-typed (no `any`).\n340: const deepMergeInternal = <T>(isRoot: boolean, ...sources: Array<Partial<T> | undefined>): T => {\n341: \tlet returnValue: any = {};\n342: \tlet headers: KyHeadersInit = {};\n343: \tlet hooks = {};\n344: \tlet searchParameters: any;\n345: \tconst signals: AbortSignal[] = [];\n346: \n347: \tfor (const source of sources) {\n348: \t\tif (Array.isArray(source)) {\n349: \t\t\tif (!Array.isArray(returnValue)) {\n350: \t\t\t\treturnValue = [];",
+  "full": {
+   "action": "read_file",
+   "repo": "sindresorhus/ky",
+   "metadata": null,
+   "tree": null,
+   "file": {
+    "path": "source/utils/merge.ts",
+    "content": "\t}\n\n\tif (deleted.size > 0) {\n\t\tresult[deletedParametersSymbol] = deleted;\n\t}\n\n\treturn result;\n};\n\n// TODO: Make this strongly-typed (no `any`).\nconst deepMergeInternal = <T>(isRoot: boolean, ...sources: Array<Partial<T> | undefined>): T => {\n\tlet returnValue: any = {};\n\tlet headers: KyHeadersInit = {};\n\tlet hooks = {};\n\tlet searchParameters: any;\n\tconst signals: AbortSignal[] = [];\n\n\tfor (const source of sources) {\n\t\tif (Array.isArray(source)) {\n\t\t\tif (!Array.isArray(returnValue)) {\n\t\t\t\treturnValue = [];",
+    "start_line": 330,
+    "end_line": 350,
+    "total_lines": 501,
+    "truncated": false
+   },
+   "rate_limit": {
+    "limit": 60,
+    "remaining": 40,
+    "resets_in_s": 251
+   }
+  },
+  "error": null,
+  "duration_ms": 1698
+ }
+]

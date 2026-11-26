@@ -1,0 +1,26 @@
+[
+  {
+    "code": "B006",
+    "message": "Do not use mutable data structures for argument defaults",
+    "filename": "__ROOT__/pkg/core.py",
+    "location": {"row": 12, "column": 18}
+  },
+  {
+    "code": null,
+    "message": "SyntaxError: Expected an expression",
+    "filename": "__ROOT__/pkg/broken.py",
+    "location": {"row": 3, "column": 1}
+  },
+  {
+    "code": "SIM102",
+    "message": "Use a single `if` statement instead of nested `if` statements",
+    "filename": "__ROOT__/pkg/core.py",
+    "location": {"row": 40, "column": 5}
+  },
+  {
+    "code": "F821",
+    "message": "Undefined name `confg`",
+    "filename": "__ROOT__/pkg/core.py",
+    "location": {"row": 51, "column": 9}
+  }
+]
