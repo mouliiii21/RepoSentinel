@@ -1,3 +1,8 @@
+import os
+
+_DEV_ORIGINS = ["http://localhost:5173", "http://127.0.0.1:5173"]
+_DEV_ORIGINS += [o.strip() for o in os.getenv("CORS_ORIGINS", "").split(",") if o.strip()]
+
 """The FastAPI application."""
 
 from collections.abc import AsyncIterator
