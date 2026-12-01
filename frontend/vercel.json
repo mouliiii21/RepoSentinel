@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    { "source": "/api/:path*", "destination": "https://reposentinel-gl5a.onrender.com/api/:path*" },
+    { "source": "/runs/:path*", "destination": "https://reposentinel-gl5a.onrender.com/runs/:path*" },
+    { "source": "/runs", "destination": "https://reposentinel-gl5a.onrender.com/runs" },
+    { "source": "/health", "destination": "https://reposentinel-gl5a.onrender.com/health" }
+  ]
+}
